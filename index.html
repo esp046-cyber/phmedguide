@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filipino Medicine Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 1%;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+            color: white;
+            padding: 12px 1%;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .header p {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            color: #6c757d;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #0083b0;
+            border-bottom: 3px solid #0083b0;
+        }
+        
+        .content {
+            padding: 1%;
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+        }
+        
+        .tabs {
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .tabs::-webkit-scrollbar {
+            height: 3px;
+        }
+        
+        .tabs::-webkit-scrollbar-thumb {
+            background: #0083b0;
+            border-radius: 3px;
+        }
+        
+        .medicine-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-left: 4px solid #0083b0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .medicine-card:active {
+            transform: scale(0.98);
+        }
+        
+        .medicine-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+        
+        .medicine-generic {
+            font-size: 11px;
+            color: #0083b0;
+            font-style: italic;
+            margin-bottom: 6px;
+        }
+        
+        .medicine-use {
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 4px;
+        }
+        
+        .medicine-price {
+            font-size: 12px;
+            font-weight: 600;
+            color: #27ae60;
+            margin-top: 6px;
+        }
+        
+        .details {
+            display: none;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #95a5a6;
+            font-size: 11px;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .details.show {
+            display: block;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            background: #0083b0;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            margin-right: 4px;
+            margin-bottom: 4px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 8px;
+            margin-top: 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            color: #856404;
+        }
+        
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 12px 0 8px 0;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            float: right;
+            transition: transform 0.2s;
+        }
+        
+        .favorite-btn:active {
+            transform: scale(1.3);
+        }
+        
+        .timer-section {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .timer-controls button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 70px;
+        }
+        
+        .timer-controls button:active {
+            transform: scale(0.95);
+        }
+        
+        .start-timer {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .stop-timer {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .active-timers {
+            font-size: 11px;
+            margin-top: 6px;
+            color: #2c3e50;
+        }
+        
+        .symptom-checker {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .symptom-btn {
+            display: inline-block;
+            background: white;
+            border: 2px solid #3498db;
+            border-radius: 20px;
+            padding: 6px 12px;
+            margin: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .symptom-btn:hover, .symptom-btn.selected {
+            background: #3498db;
+            color: white;
+        }
+        
+        .recommendation {
+            background: white;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 8px;
+            font-size: 11px;
+            border-left: 4px solid #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Filipino Drugstore Guide</h1>
+            <p>Gabay sa mga Gamot sa Botika</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('common')">Common</button>
+            <button class="tab" onclick="showTab('pain')">Pain Relief</button>
+            <button class="tab" onclick="showTab('cold')">Cold & Flu</button>
+            <button class="tab" onclick="showTab('stomach')">Stomach</button>
+            <button class="tab" onclick="showTab('vitamins')">Vitamins</button>
+            <button class="tab" onclick="showTab('kids')">Kids</button>
+            <button class="tab" onclick="showTab('topical')">Topical</button>
+            <button class="tab" onclick="showTab('maintenance')">Maintenance</button>
+            <button class="tab" onclick="showTab('womens')">Women's</button>
+            <button class="tab" onclick="showTab('allergy')">Allergy</button>
+            <button class="tab" onclick="showTab('eyeear')">Eye/Ear</button>
+            <button class="tab" onclick="showTab('dental')">Dental</button>
+            <button class="tab" onclick="showTab('skin')">Skin</button>
+            <button class="tab" onclick="showTab('sleep')">Sleep</button>
+            <button class="tab" onclick="showTab('tools')">Tools</button>
+        </div>
+        
+        <div class="content">
+            <div id="common-tab" class="tab-content">
+                <div class="section-title">Most Common Medicines</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'biogesic')">☆</button>
+                    <div class="medicine-name">Biogesic</div>
+                    <div class="medicine-generic">Paracetamol 500mg</div>
+                    <span class="category-badge">Pain Relief</span>
+                    <span class="category-badge">Fever</span>
+                    <div class="medicine-use">Para sa sakit ng ulo, lagnat, at pananakit ng katawan</div>
+                    <div class="medicine-price">₱5-7 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1-2 tablets every 4-6 hours. Max 4g per day.<br>
+                        <strong>Side Effects:</strong> Usually well-tolerated. Rare liver issues with overdose.<br>
+                        <strong>Tagalog:</strong> Uminom ng 1-2 tableta kada 4-6 oras. Huwag lumampas sa 8 tableta sa isang araw.
+                        <div class="warning">⚠️ Iwasan ang sobrang dami. Maaaring makasama sa atay.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Bioflu</div>
+                    <div class="medicine-generic">Phenylephrine + Paracetamol + Chlorphenamine</div>
+                    <span class="category-badge">Cold & Flu</span>
+                    <div class="medicine-use">Para sa sipon, ubo, lagnat, at sakit ng katawan</div>
+                    <div class="medicine-price">₱8-10 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 tablet every 6 hours<br>
+                        <strong>Side Effects:</strong> Drowsiness, dry mouth<br>
+                        <strong>Tagalog:</strong> Uminom ng 1 tableta kada 6 oras. Maaaring makaantok.
+                        <div class="warning">⚠️ Huwag magmaneho pagkatapos uminom. Maaaring makaantok.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Kremil-S</div>
+                    <div class="medicine-generic">Aluminum Hydroxide + Magnesium Hydroxide + Simeticone</div>
+                    <span class="category-badge">Antacid</span>
+                    <div class="medicine-use">Para sa almoranas, acidic, at kabag</div>
+                    <div class="medicine-price">₱8-10 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1-2 tablets as needed. Chew before swallowing.<br>
+                        <strong>Side Effects:</strong> Constipation or diarrhea<br>
+                        <strong>Tagalog:</strong> Ngumuya ng 1-2 tableta kung kinakailangan. Maaaring ulit-ulitin.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Diatabs</div>
+                    <div class="medicine-generic">Loperamide HCl 2mg</div>
+                    <span class="category-badge">Anti-diarrheal</span>
+                    <div class="medicine-use">Para sa pagtatae o LBM</div>
+                    <div class="medicine-price">₱8-10 per capsule</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 2 capsules initially, then 1 after each loose stool. Max 8 capsules/day<br>
+                        <strong>Side Effects:</strong> Constipation, dizziness<br>
+                        <strong>Tagalog:</strong> Uminom ng 2 capsules una, tapos 1 capsule pagkatapos ng bawat pagtatae.
+                        <div class="warning">⚠️ Uminom ng maraming tubig. Kung may lagnat o dugo, pumunta sa doctor.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="pain-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Pain Relief Medicines</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Mefenamic Acid</div>
+                    <div class="medicine-generic">Mefenamic Acid 500mg (Dolfenal, Ponstan)</div>
+                    <span class="category-badge">Pain Relief</span>
+                    <div class="medicine-use">Para sa mataas na sakit ng ulo, regla, at ngipin</div>
+                    <div class="medicine-price">₱7-9 per capsule</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 capsule 3 times daily after meals<br>
+                        <strong>Side Effects:</strong> Stomach upset, ulcers if taken long-term<br>
+                        <strong>Tagalog:</strong> Uminom ng 1 capsule 3 beses sa isang araw pagkatapos kumain.
+                        <div class="warning">⚠️ Uminom pagkatapos kumain. Maaaring makasakit sa tiyan kung walang laman.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Alaxan FR</div>
+                    <div class="medicine-generic">Ibuprofen 200mg + Paracetamol 325mg</div>
+                    <span class="category-badge">Pain Relief</span>
+                    <div class="medicine-use">Para sa mataas na sakit ng katawan at muscles</div>
+                    <div class="medicine-price">₱7-9 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 tablet every 6 hours after meals<br>
+                        <strong>Side Effects:</strong> Stomach upset, dizziness<br>
+                        <strong>Tagalog:</strong> Uminom ng 1 tableta kada 6 oras pagkatapos kumain.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Salonpas</div>
+                    <div class="medicine-generic">Methyl Salicylate + Menthol (Topical)</div>
+                    <span class="category-badge">Topical</span>
+                    <div class="medicine-use">Panlabas na gamot para sa rayuma at muscle pain</div>
+                    <div class="medicine-price">₱10-15 per patch</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply patch to affected area. Can wear for up to 8 hours<br>
+                        <strong>Side Effects:</strong> Skin irritation, redness<br>
+                        <strong>Tagalog:</strong> Idikit sa masakit na bahagi. Pwedeng isuot ng 8 oras.
+                    </div>
+                </div>
+            </div>
+            
+            <div id="cold-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Cold & Flu Medicines</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Neozep Forte</div>
+                    <div class="medicine-generic">Phenylephrine + Paracetamol + Chlorphenamine</div>
+                    <span class="category-badge">Cold & Flu</span>
+                    <div class="medicine-use">Para sa sipon, barado ang ilong, at lagnat</div>
+                    <div class="medicine-price">₱7-9 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 tablet every 6 hours<br>
+                        <strong>Side Effects:</strong> Drowsiness, dry mouth, dizziness<br>
+                        <strong>Tagalog:</strong> Uminom ng 1 tableta kada 6 oras. Maaaring makaantok.
+                        <div class="warning">⚠️ Huwag magmaneho. Iwasan ang alcohol.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Robitussin</div>
+                    <div class="medicine-generic">Guaifenesin (Expectorant)</div>
+                    <span class="category-badge">Cough</span>
+                    <div class="medicine-use">Para sa ubo na may plema</div>
+                    <div class="medicine-price">₱150-200 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 10ml every 4 hours<br>
+                        <strong>Side Effects:</strong> Nausea, drowsiness<br>
+                        <strong>Tagalog:</strong> Uminom ng 10ml (2 kutsarita) kada 4 oras. Tumutulong palabasin ang plema.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Strepsils</div>
+                    <div class="medicine-generic">Amylmetacresol + Dichlorobenzyl alcohol</div>
+                    <span class="category-badge">Throat</span>
+                    <div class="medicine-use">Para sa masakit na lalamunan</div>
+                    <div class="medicine-price">₱6-8 per lozenge</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 lozenge every 2-3 hours. Max 12 per day<br>
+                        <strong>Side Effects:</strong> Mouth irritation (rare)<br>
+                        <strong>Tagalog:</strong> Pasubo ng 1 piraso kada 2-3 oras. Huwag lunukin agad, hayaang matunaw.
+                    </div>
+                </div>
+            </div>
+            
+            <div id="stomach-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Stomach & Digestive Medicines</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Buscopan</div>
+                    <div class="medicine-generic">Hyoscine Butylbromide 10mg</div>
+                    <span class="category-badge">Anti-spasmodic</span>
+                    <div class="medicine-use">Para sa sakit ng tiyan at kabag</div>
+                    <div class="medicine-price">₱15-20 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1-2 tablets 3 times daily<br>
+                        <strong>Side Effects:</strong> Dry mouth, blurred vision<br>
+                        <strong>Tagalog:</strong> Uminom ng 1-2 tableta 3 beses sa isang araw. Para sa sakit ng tiyan dulot ng pulikat.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Medicol Advance</div>
+                    <div class="medicine-generic">Ibuprofen 400mg</div>
+                    <span class="category-badge">Pain Relief</span>
+                    <div class="medicine-use">Para sa dysmenorrhea at sakit ng regla</div>
+                    <div class="medicine-price">₱10-12 per capsule</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 capsule every 6-8 hours after meals<br>
+                        <strong>Side Effects:</strong> Stomach upset, ulcers<br>
+                        <strong>Tagalog:</strong> Uminom ng 1 capsule kada 6-8 oras pagkatapos kumain. Maganda para sa sakit ng regla.
+                        <div class="warning">⚠️ Kailangang may laman ang tiyan bago uminom.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Lomotil</div>
+                    <div class="medicine-generic">Diphenoxylate + Atropine</div>
+                    <span class="category-badge">Anti-diarrheal</span>
+                    <div class="medicine-use">Para sa mataas na LBM</div>
+                    <div class="medicine-price">₱8-10 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 2 tablets initially, then 1 after each loose stool<br>
+                        <strong>Side Effects:</strong> Drowsiness, dry mouth<br>
+                        <strong>Tagalog:</strong> Uminom ng 2 tableta una, tapos 1 tableta pagkatapos ng bawat pagtatae.
+                        <div class="warning">⚠️ Kung may lagnat o dugo sa dumi, pumunta sa doctor agad.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="vitamins-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Vitamins & Supplements</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Enervon</div>
+                    <div class="medicine-generic">Multivitamins + Minerals</div>
+                    <span class="category-badge">Energy</span>
+                    <span class="category-badge">Immunity</span>
+                    <div class="medicine-use">Para sa energy at panlaban sa sakit</div>
+                    <div class="medicine-price">₱8-10 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 tablet once daily after meal<br>
+                        <strong>Contains:</strong> Vitamins B1, B2, B6, B12, C, and minerals<br>
+                        <strong>Benefits:</strong> Energy, immunity, stress relief<br>
+                        <strong>Tagalog:</strong> Uminom ng 1 tableta isang beses sa isang araw pagkatapos kumain. Tumutulong magkaroon ng energy.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Centrum</div>
+                    <div class="medicine-generic">Complete Multivitamins</div>
+                    <span class="category-badge">Complete</span>
+                    <div class="medicine-use">Kumpletong vitamins at minerals para sa araw-araw</div>
+                    <div class="medicine-price">₱15-18 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 tablet once daily with food<br>
+                        <strong>Contains:</strong> A, C, D, E, K, B-complex, minerals<br>
+                        <strong>Benefits:</strong> Overall health, immunity, bone health<br>
+                        <strong>Tagalog:</strong> Uminom ng 1 tableta bawat araw kasama ng pagkain. Kumpletong bitamina para sa kalusugan.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Myra E</div>
+                    <div class="medicine-generic">Vitamin E 400 IU</div>
+                    <span class="category-badge">Skin</span>
+                    <span class="category-badge">Anti-oxidant</span>
+                    <div class="medicine-use">Para sa makinis na balat at anti-aging</div>
+                    <div class="medicine-price">₱10-12 per capsule</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 capsule once daily<br>
+                        <strong>Benefits:</strong> Skin health, anti-oxidant, anti-aging<br>
+                        <strong>Tagalog:</strong> Uminom ng 1 capsule bawat araw. Tumutulong gumanda ang balat at maging makinis.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Conzace</div>
+                    <div class="medicine-generic">Vitamins A, C, E + Zinc</div>
+                    <span class="category-badge">Skin</span>
+                    <span class="category-badge">Immunity</span>
+                    <div class="medicine-use">Para sa skin health at immune system</div>
+                    <div class="medicine-price">₱15-18 per capsule</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 capsule once daily after meal<br>
+                        <strong>Benefits:</strong> Clearer skin, wound healing, immunity<br>
+                        <strong>Tagalog:</strong> Uminom ng 1 capsule bawat araw pagkatapos kumain. Maganda para sa balat at panlaban sa sakit.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Calciumade</div>
+                    <div class="medicine-generic">Calcium + Vitamin D</div>
+                    <span class="category-badge">Bones</span>
+                    <div class="medicine-use">Para sa matatag na buto at ngipin</div>
+                    <div class="medicine-price">₱8-10 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1-2 tablets daily with meals<br>
+                        <strong>Benefits:</strong> Strong bones, teeth, prevents osteoporosis<br>
+                        <strong>Tagalog:</strong> Uminom ng 1-2 tableta bawat araw kasama ng pagkain. Para sa malakas na buto.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Propan TLC</div>
+                    <div class="medicine-generic">Multivitamins + Lysine + Buclizine</div>
+                    <span class="category-badge">Appetite</span>
+                    <span class="category-badge">Weight Gain</span>
+                    <div class="medicine-use">Para sa mga taong payat o walang gana kumain</div>
+                    <div class="medicine-price">₱250-300 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 10ml (2 tsp) 3 times daily before meals<br>
+                        <strong>Benefits:</strong> Increases appetite, promotes weight gain<br>
+                        <strong>Tagalog:</strong> Uminom ng 10ml (2 kutsarita) 3 beses sa isang araw bago kumain. Tumutulong magkaroon ng gana kumain.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Fish Oil / Omega-3</div>
+                    <div class="medicine-generic">EPA + DHA Omega-3 Fatty Acids</div>
+                    <span class="category-badge">Heart</span>
+                    <span class="category-badge">Brain</span>
+                    <div class="medicine-use">Para sa puso, utak, at cholesterol</div>
+                    <div class="medicine-price">₱10-15 per capsule</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1-2 capsules daily with meals<br>
+                        <strong>Benefits:</strong> Heart health, brain function, lowers cholesterol<br>
+                        <strong>Tagalog:</strong> Uminom ng 1-2 capsules bawat araw kasama ng pagkain. Mabuti para sa puso at utak.
+                    </div>
+                </div>
+            </div>
+            
+            <div id="kids-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Kids Medicine</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Tempra Syrup</div>
+                    <div class="medicine-generic">Paracetamol 120mg/5ml</div>
+                    <span class="category-badge">Fever</span>
+                    <span class="category-badge">Pain</span>
+                    <div class="medicine-use">Para sa lagnat at sakit ng bata</div>
+                    <div class="medicine-price">₱80-100 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage by Age:</strong><br>
+                        • 1-2 years: 2.5-5ml every 4-6 hours<br>
+                        • 2-3 years: 5-7.5ml every 4-6 hours<br>
+                        • 4-5 years: 7.5-10ml every 4-6 hours<br>
+                        <strong>Tagalog:</strong> Dapat timbang-based ang dosis. Huwag lumampas sa 5 beses sa isang araw.
+                        <div class="warning">⚠️ Kung hindi bumaba ang lagnat o tumaas pa, pumunta sa doctor agad.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Tempra Drops</div>
+                    <div class="medicine-generic">Paracetamol 100mg/ml (for infants)</div>
+                    <span class="category-badge">Fever</span>
+                    <span class="category-badge">Infants</span>
+                    <div class="medicine-use">Para sa lagnat ng sanggol (0-2 years)</div>
+                    <div class="medicine-price">₱100-120 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage by Weight:</strong><br>
+                        • 6-8 kg: 0.6ml every 4-6 hours<br>
+                        • 8-10 kg: 0.8ml every 4-6 hours<br>
+                        • 10-12 kg: 1ml every 4-6 hours<br>
+                        <strong>Tagalog:</strong> Gamitin ang dropper na kasama. Huwag lagpasan ang 5 beses sa isang araw.
+                        <div class="warning">⚠️ Para sa sanggol 0-3 months, kailangan muna konsultahin ang doctor.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Lagundi Syrup</div>
+                    <div class="medicine-generic">Vitex Negundo (Herbal)</div>
+                    <span class="category-badge">Cough</span>
+                    <span class="category-badge">Herbal</span>
+                    <div class="medicine-use">Herbal na gamot para sa ubo ng bata</div>
+                    <div class="medicine-price">₱60-80 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage:</strong><br>
+                        • 2-6 years: 5ml 3 times daily<br>
+                        • 7-12 years: 10ml 3 times daily<br>
+                        <strong>Benefits:</strong> Natural cough relief, no drowsiness<br>
+                        <strong>Tagalog:</strong> Natural na gamot para sa ubo. Walang nakakaantok na effect.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Ceelin Drops</div>
+                    <div class="medicine-generic">Vitamin C 100mg/ml</div>
+                    <span class="category-badge">Immunity</span>
+                    <span class="category-badge">Vitamin</span>
+                    <div class="medicine-use">Vitamin C para sa bata, pampalakas ng resistensya</div>
+                    <div class="medicine-price">₱120-150 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage:</strong><br>
+                        • Infants: 0.3ml daily<br>
+                        • 1-3 years: 0.6ml daily<br>
+                        • 4-6 years: 1ml daily<br>
+                        <strong>Tagalog:</strong> Uminom bawat araw para lumakas ang resistensya laban sa sakit.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Erceflora</div>
+                    <div class="medicine-generic">Lactobacillus (Probiotics)</div>
+                    <span class="category-badge">Diarrhea</span>
+                    <span class="category-badge">Probiotics</span>
+                    <div class="medicine-use">Para sa LBM at tiyan ng bata</div>
+                    <div class="medicine-price">₱30-40 per sachet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1-2 sachets daily<br>
+                        <strong>How to use:</strong> Mix with cold food/drink, milk, or water<br>
+                        <strong>Benefits:</strong> Restores good bacteria, stops diarrhea<br>
+                        <strong>Tagalog:</strong> Ihalo sa malamig na tubig o gatas. Tumutulong bumalik ang good bacteria sa tiyan.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Carbocaine Gel</div>
+                    <div class="medicine-generic">Benzocaine (Teething Gel)</div>
+                    <span class="category-badge">Teething</span>
+                    <span class="category-badge">Topical</span>
+                    <div class="medicine-use">Para sa sakit ng ngipin ng sanggol (teething)</div>
+                    <div class="medicine-price">₱80-100 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply small amount to sore gums, up to 4 times daily<br>
+                        <strong>Tagalog:</strong> Pahiran ang masakit na gilagid ng kaunting gel. Pwede ulit-ulitin ng 4 beses sa isang araw.
+                        <div class="warning">⚠️ Huwag gamitin para sa sanggol na mas bata pa sa 4 months.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Tiki-Tiki</div>
+                    <div class="medicine-generic">Vitamins A & D Drops</div>
+                    <span class="category-badge">Vitamin</span>
+                    <span class="category-badge">Growth</span>
+                    <div class="medicine-use">Para sa paglaki at development ng bata</div>
+                    <div class="medicine-price">₱80-100 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1ml (1 dropper) daily<br>
+                        <strong>Benefits:</strong> Growth, bone development, immunity<br>
+                        <strong>Tagalog:</strong> Uminom ng 1 dropper bawat araw. Tumutulong lumaki ng maayos ang bata.
+                    </div>
+                </div>
+            </div>
+            
+            <div id="topical-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Topical & External Medicines</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Betadine Solution</div>
+                    <div class="medicine-generic">Povidone-Iodine 10%</div>
+                    <span class="category-badge">Antiseptic</span>
+                    <div class="medicine-use">Panlinis at disinfectant ng sugat</div>
+                    <div class="medicine-price">₱150-200 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Clean wound with water first, apply betadine, let dry<br>
+                        <strong>For:</strong> Cuts, scrapes, burns, wounds<br>
+                        <strong>Tagalog:</strong> Hugasan muna ang sugat ng tubig, tapos lagyan ng betadine. Hayaang matuyo.
+                        <div class="warning">⚠️ Huwag gamitin kung allergic sa iodine. Kung malalim ang sugat, pumunta sa doctor.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Efficascent Oil</div>
+                    <div class="medicine-generic">Menthol + Camphor + Essential Oils</div>
+                    <span class="category-badge">Muscle Pain</span>
+                    <span class="category-badge">Aromatherapy</span>
+                    <div class="medicine-use">Para sa pananakit ng muscles at rayuma</div>
+                    <div class="medicine-price">₱80-100 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply to affected area and massage. Use 3-4 times daily<br>
+                        <strong>For:</strong> Muscle pain, headache, insect bites, colds<br>
+                        <strong>Tagalog:</strong> Ipahid sa masakit na bahagi at hilutin. Pwedeng gamitin 3-4 beses sa isang araw.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">White Flower</div>
+                    <div class="medicine-generic">Methyl Salicylate + Menthol + Camphor</div>
+                    <span class="category-badge">Pain Relief</span>
+                    <span class="category-badge">Aromatherapy</span>
+                    <div class="medicine-use">Para sa sakit ng ulo, sipon, at muscle pain</div>
+                    <div class="medicine-price">₱50-70 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply small amount to temples, neck, or chest<br>
+                        <strong>For:</strong> Headache, nasal congestion, muscle aches<br>
+                        <strong>Tagalog:</strong> Pahiran ng kaunti sa sintido, leeg, o dibdib. Amoy palang effective na.
+                        <div class="warning">⚠️ Huwag ilagay malapit sa mata. Very strong!</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Fucidin Cream</div>
+                    <div class="medicine-generic">Fusidic Acid 2%</div>
+                    <span class="category-badge">Antibiotic</span>
+                    <span class="category-badge">Skin</span>
+                    <div class="medicine-use">Para sa impeksyon ng balat</div>
+                    <div class="medicine-price">₱250-300 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply thin layer 2-3 times daily for 7 days<br>
+                        <strong>For:</strong> Infected wounds, boils, impetigo<br>
+                        <strong>Tagalog:</strong> Pahiran ng manipis na layer 2-3 beses sa isang araw. Gamitin ng 7 araw kahit gumaling na.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Clotrimazole Cream</div>
+                    <div class="medicine-generic">Clotrimazole 1% (Canesten, Mycomin)</div>
+                    <span class="category-badge">Anti-fungal</span>
+                    <div class="medicine-use">Para sa hadhad, alipunga, at fungal infection</div>
+                    <div class="medicine-price">₱100-150 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply 2-3 times daily for 2-4 weeks<br>
+                        <strong>For:</strong> Athlete's foot, ringworm, jock itch, yeast infections<br>
+                        <strong>Tagalog:</strong> Pahiran 2-3 beses sa isang araw. Gamitin ng 2-4 linggo kahit nawala na ang pantal.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Katinko</div>
+                    <div class="medicine-generic">Menthol + Camphor Ointment</div>
+                    <span class="category-badge">Muscle Pain</span>
+                    <span class="category-badge">Classic</span>
+                    <div class="medicine-use">Classic na gamot para sa sakit ng katawan</div>
+                    <div class="medicine-price">₱30-40 per jar</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply and massage into skin as needed<br>
+                        <strong>For:</strong> Muscle pain, headache, insect bites<br>
+                        <strong>Tagalog:</strong> Ipahid at hilutin. Classic Filipino liniment. Pwedeng gamitin anumang oras.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Gaviscon</div>
+                    <div class="medicine-generic">Aluminum Hydroxide + Magnesium Carbonate</div>
+                    <span class="category-badge">Antacid</span>
+                    <span class="category-badge">Liquid</span>
+                    <div class="medicine-use">Para sa heartburn at acidic</div>
+                    <div class="medicine-price">₱12-15 per sachet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1-2 sachets after meals and bedtime<br>
+                        <strong>For:</strong> Heartburn, acid reflux, indigestion<br>
+                        <strong>Tagalog:</strong> Uminom ng 1-2 sachet pagkatapos kumain at bago matulog. Mabilis gumana.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Zambuk</div>
+                    <div class="medicine-generic">Eucalyptus + Camphor Ointment</div>
+                    <span class="category-badge">Skin</span>
+                    <span class="category-badge">Multipurpose</span>
+                    <div class="medicine-use">Para sa sugat, pasa, at skin irritation</div>
+                    <div class="medicine-price">₱40-50 per jar</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply to affected area 2-3 times daily<br>
+                        <strong>For:</strong> Minor cuts, bruises, chapped skin, insect bites<br>
+                        <strong>Tagalog:</strong> Pahiran 2-3 beses sa isang araw. All-around gamot para sa balat.
+                    </div>
+                </div>
+            </div>
+            
+            <div id="maintenance-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Diabetes & Hypertension Maintenance</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Metformin</div>
+                    <div class="medicine-generic">Metformin HCl 500mg/850mg</div>
+                    <span class="category-badge">Diabetes</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa Type 2 Diabetes - pampaibaba ng blood sugar</div>
+                    <div class="medicine-price">₱5-8 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> Usually 500mg 2-3 times daily with meals (doctor prescribed)<br>
+                        <strong>Side Effects:</strong> Diarrhea, nausea, stomach upset<br>
+                        <strong>Tagalog:</strong> Uminom kasama ng pagkain. Kailangan regular monitoring ng blood sugar.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Huwag uminom ng alcohol. Regular check-up needed.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Glimepiride</div>
+                    <div class="medicine-generic">Glimepiride 1mg/2mg/4mg (Amaryl)</div>
+                    <span class="category-badge">Diabetes</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa Type 2 Diabetes - stimulates insulin</div>
+                    <div class="medicine-price">₱15-25 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> Usually 1-4mg once daily with breakfast<br>
+                        <strong>Side Effects:</strong> Low blood sugar, weight gain<br>
+                        <strong>Tagalog:</strong> Uminom bago o kasama ng almusal. Mag-ingat sa low blood sugar (hypoglycemia).
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Magdala ng candy for emergency low sugar.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Amlodipine</div>
+                    <div class="medicine-generic">Amlodipine 5mg/10mg (Norvasc)</div>
+                    <span class="category-badge">Hypertension</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa high blood pressure</div>
+                    <div class="medicine-price">₱8-12 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 5-10mg once daily, same time each day<br>
+                        <strong>Side Effects:</strong> Swelling of ankles, headache, dizziness<br>
+                        <strong>Tagalog:</strong> Uminom ng isang beses lang sa isang araw, dapat same time. Regular BP monitoring.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Huwag biglang itigil. Dahan-dahan na tumayo to avoid dizziness.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Losartan</div>
+                    <div class="medicine-generic">Losartan Potassium 50mg/100mg</div>
+                    <span class="category-badge">Hypertension</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa high blood pressure at kidney protection</div>
+                    <div class="medicine-price">₱10-15 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 50-100mg once daily<br>
+                        <strong>Side Effects:</strong> Dizziness, back pain, diarrhea<br>
+                        <strong>Benefits:</strong> Also protects kidneys in diabetics<br>
+                        <strong>Tagalog:</strong> Uminom ng isang beses sa isang araw. Maganda din para sa kidney protection.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Iwasan ang high-potassium foods.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Atorvastatin</div>
+                    <div class="medicine-generic">Atorvastatin 10mg/20mg/40mg (Lipitor)</div>
+                    <span class="category-badge">Cholesterol</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa high cholesterol</div>
+                    <div class="medicine-price">₱15-30 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 10-40mg once daily, usually at bedtime<br>
+                        <strong>Side Effects:</strong> Muscle pain, liver enzyme changes<br>
+                        <strong>Tagalog:</strong> Uminom bago matulog. Kailangan ng regular cholesterol check at liver function test.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Report muscle pain immediately. Avoid grapefruit juice.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Aspirin (Low-dose)</div>
+                    <div class="medicine-generic">Aspirin 80mg (Cardio Aspirin)</div>
+                    <span class="category-badge">Heart Protection</span>
+                    <span class="category-badge">Blood Thinner</span>
+                    <div class="medicine-use">Para sa prevention ng heart attack at stroke</div>
+                    <div class="medicine-price">₱3-5 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 80mg once daily, usually after dinner<br>
+                        <strong>Side Effects:</strong> Stomach upset, easy bruising<br>
+                        <strong>Tagalog:</strong> Uminom ng isang beses sa isang araw pagkatapos ng hapunan. Blood thinner ito.
+                        <div class="warning">⚠️ Consult doctor first. Mag-ingat sa bleeding. Inform dentist/surgeon before procedures.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Glucometer Supplies</div>
+                    <div class="medicine-generic">Blood Sugar Testing Kit</div>
+                    <span class="category-badge">Monitoring</span>
+                    <div class="medicine-use">Para sa pag-check ng blood sugar sa bahay</div>
+                    <div class="medicine-price">₱1,500-3,000 per kit, ₱800-1,200 per 50 strips</div>
+                    <div class="details">
+                        <strong>Testing:</strong> Fasting (morning): 70-100 mg/dL; After meals: <140 mg/dL<br>
+                        <strong>Frequency:</strong> Diabetics should check 1-4 times daily<br>
+                        <strong>Tagalog:</strong> Kailangan regular na pag-check ng blood sugar. Tandaan ang readings para sa doctor.
+                        <div class="warning">⚠️ Laging hugasan ang kamay bago mag-test. Itabi ang used lancets ng maayos.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="womens-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Women's Health</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Obimin Plus</div>
+                    <div class="medicine-generic">Prenatal Vitamins with Iron + Folic Acid</div>
+                    <span class="category-badge">Prenatal</span>
+                    <span class="category-badge">Pregnancy</span>
+                    <div class="medicine-use">Para sa buntis at nagpapasuso</div>
+                    <div class="medicine-price">₱15-20 per capsule</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 capsule daily throughout pregnancy and breastfeeding<br>
+                        <strong>Contains:</strong> Folic acid, iron, vitamins, minerals<br>
+                        <strong>Benefits:</strong> Prevents birth defects, supports baby development<br>
+                        <strong>Tagalog:</strong> Uminom bawat araw simula ng pagbubuntis hanggang sa nagpapasuso pa. Importante para sa baby.
+                        <div class="warning">⚠️ Maaring mag-cause ng constipation. Uminom ng maraming tubig at kumain ng prutas.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Ferrous Sulfate</div>
+                    <div class="medicine-generic">Iron Supplement 325mg</div>
+                    <span class="category-badge">Anemia</span>
+                    <span class="category-badge">Iron</span>
+                    <div class="medicine-use">Para sa anemia o kulang sa dugo</div>
+                    <div class="medicine-price">₱3-5 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 tablet 1-3 times daily with Vitamin C<br>
+                        <strong>Side Effects:</strong> Dark stool, constipation, nausea<br>
+                        <strong>Tagalog:</strong> Uminom kasama ng orange juice para mas mabilis absorption. Normal lang ang itim na dumi.
+                        <div class="warning">⚠️ Huwag uminom kasama ng kape o tsaa. Take with Vitamin C for better absorption.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Folic Acid</div>
+                    <div class="medicine-generic">Folic Acid 5mg</div>
+                    <span class="category-badge">Prenatal</span>
+                    <span class="category-badge">Vitamin</span>
+                    <div class="medicine-use">Para sa mga babaeng nag-paplano magbuntis</div>
+                    <div class="medicine-price">₱2-3 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 400-800 mcg (0.4-0.8mg) daily<br>
+                        <strong>When to start:</strong> 3 months before trying to conceive<br>
+                        <strong>Benefits:</strong> Prevents neural tube defects in baby<br>
+                        <strong>Tagalog:</strong> Simulan uminom 3 buwan bago pa mag-try magbuntis. Importante para sa development ng baby.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Diane-35 / Yasmin</div>
+                    <div class="medicine-generic">Birth Control Pills (various formulations)</div>
+                    <span class="category-badge">Contraceptive</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa birth control at hormone regulation</div>
+                    <div class="medicine-price">₱300-600 per pack (21-28 tablets)</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 tablet daily at same time each day<br>
+                        <strong>Benefits:</strong> Prevents pregnancy, regulates period, reduces acne<br>
+                        <strong>Side Effects:</strong> Nausea, breast tenderness, mood changes<br>
+                        <strong>Tagalog:</strong> Uminom ng same time every day. Kung nakalimutan, basahin ang instructions sa pack.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Not recommended for smokers over 35. May doctor consultation muna.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Cranberry Supplements</div>
+                    <div class="medicine-generic">Cranberry Extract</div>
+                    <span class="category-badge">UTI Prevention</span>
+                    <div class="medicine-use">Para sa prevention ng urinary tract infection</div>
+                    <div class="medicine-price">₱10-15 per capsule</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1-2 capsules daily<br>
+                        <strong>Benefits:</strong> Prevents bacteria from sticking to urinary tract<br>
+                        <strong>Tagalog:</strong> Uminom bawat araw para iwas UTI. Uminom din ng maraming tubig.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Evening Primrose Oil</div>
+                    <div class="medicine-generic">Gamma-Linolenic Acid (GLA)</div>
+                    <span class="category-badge">PMS</span>
+                    <span class="category-badge">Hormones</span>
+                    <div class="medicine-use">Para sa PMS symptoms at hormonal balance</div>
+                    <div class="medicine-price">₱15-20 per capsule</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1-2 capsules daily<br>
+                        <strong>Benefits:</strong> Reduces PMS, breast pain, menopause symptoms<br>
+                        <strong>Tagalog:</strong> Tumutulong sa mood swings at breast tenderness bago magkaroon ng regla.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Metronidazole</div>
+                    <div class="medicine-generic">Metronidazole 500mg</div>
+                    <span class="category-badge">Infection</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa bacterial vaginosis at vaginal infections</div>
+                    <div class="medicine-price">₱8-12 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 500mg twice daily for 7 days (doctor prescribed)<br>
+                        <strong>Side Effects:</strong> Metallic taste, nausea<br>
+                        <strong>Tagalog:</strong> Uminom ng 2 beses sa isang araw ng 7 araw. Tapusin ang lahat ng gamot kahit gumaling na.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. BAWAL uminom ng alcohol during treatment and 3 days after!</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">Canesten Vaginal</div>
+                    <div class="medicine-generic">Clotrimazole Vaginal Cream/Tablet</div>
+                    <span class="category-badge">Yeast Infection</span>
+                    <div class="medicine-use">Para sa vaginal yeast infection (fungal)</div>
+                    <div class="medicine-price">₱400-600 per pack (with applicator)</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 applicator or tablet inserted at bedtime for 3-7 days<br>
+                        <strong>For:</strong> Itching, white discharge, yeast infection<br>
+                        <strong>Tagalog:</strong> Ilagay sa loob bago matulog gamit ang applicator. Gamitin ng tuloy-tuloy kahit nawala na ang symptoms.
+                        <div class="warning">⚠️ Kung hindi gumaling sa 3 days o bumalik agad, pumunta sa OB-GYN.</div>
+                    </div>
+                </div>
+            </div>
+            
+                    </div>
+                </div>
+            </div>
+            
+            <div id="allergy-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Allergy Medicines</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'benadryl')">☆</button>
+                    <div class="medicine-name">Benadryl</div>
+                    <div class="medicine-generic">Diphenhydramine 25mg</div>
+                    <span class="category-badge">Antihistamine</span>
+                    <span class="category-badge">Fast Acting</span>
+                    <div class="medicine-use">Para sa mataas na allergy at allergic reaction</div>
+                    <div class="medicine-price">₱8-10 per capsule</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1-2 capsules every 4-6 hours<br>
+                        <strong>For:</strong> Allergic reactions, hives, itching, insect bites<br>
+                        <strong>Side Effects:</strong> Very drowsy, dry mouth<br>
+                        <strong>Tagalog:</strong> Mabilis gumana pero sobrang nakakaantok. Huwag magmaneho. Maganda para sa emergency allergic reaction.
+                        <div class="warning">⚠️ Very drowsy! Huwag mag-operate ng machinery or drive. Good for nighttime use.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'cetirizine')">☆</button>
+                    <div class="medicine-name">Cetirizine</div>
+                    <div class="medicine-generic">Cetirizine 10mg (Zyrtec, Virlix)</div>
+                    <span class="category-badge">Antihistamine</span>
+                    <span class="category-badge">24-hour</span>
+                    <div class="medicine-use">Para sa allergy na hindi nakakaantok</div>
+                    <div class="medicine-price">₱15-20 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 tablet once daily<br>
+                        <strong>For:</strong> Allergic rhinitis, skin allergies, hives<br>
+                        <strong>Side Effects:</strong> Mild drowsiness (less than Benadryl)<br>
+                        <strong>Benefits:</strong> Works for 24 hours, can be used daily<br>
+                        <strong>Tagalog:</strong> Isang beses lang sa isang araw. Hindi gaanong nakakaantok. Maganda para sa araw-araw na allergy.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'loratadine')">☆</button>
+                    <div class="medicine-name">Loratadine</div>
+                    <div class="medicine-generic">Loratadine 10mg (Claritin, Allerta)</div>
+                    <span class="category-badge">Antihistamine</span>
+                    <span class="category-badge">Non-Drowsy</span>
+                    <div class="medicine-use">Para sa allergy na walang antok</div>
+                    <div class="medicine-price">₱12-18 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 tablet once daily<br>
+                        <strong>For:</strong> Seasonal allergies, hay fever, skin allergies<br>
+                        <strong>Side Effects:</strong> Usually none, very rare drowsiness<br>
+                        <strong>Benefits:</strong> Non-drowsy, safe for driving and work<br>
+                        <strong>Tagalog:</strong> Hindi nakakaantok kaya safe kahit nagmamaneho o nagtatrabaho. 24 hours na effect.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'chlorphenamine')">☆</button>
+                    <div class="medicine-name">Chlorphenamine</div>
+                    <div class="medicine-generic">Chlorphenamine Maleate 4mg (Piriton)</div>
+                    <span class="category-badge">Antihistamine</span>
+                    <span class="category-badge">Classic</span>
+                    <div class="medicine-use">Para sa allergy at sipon</div>
+                    <div class="medicine-price">₱3-5 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 tablet 3-4 times daily<br>
+                        <strong>For:</strong> Allergic rhinitis, runny nose, itching<br>
+                        <strong>Side Effects:</strong> Drowsiness, dry mouth<br>
+                        <strong>Tagalog:</strong> Mura at effective. Nakakaantok din. Component ito ng Bioflu at Neozep.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'montair')">☆</button>
+                    <div class="medicine-name">Montair / Singulair</div>
+                    <div class="medicine-generic">Montelukast 10mg</div>
+                    <span class="category-badge">Allergy</span>
+                    <span class="category-badge">Asthma</span>
+                    <div class="medicine-use">Para sa allergic rhinitis at hika</div>
+                    <div class="medicine-price">₱25-35 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 tablet once daily at bedtime<br>
+                        <strong>For:</strong> Allergic rhinitis, asthma prevention<br>
+                        <strong>Side Effects:</strong> Headache, stomach upset<br>
+                        <strong>Benefits:</strong> Prevents allergies, helps with asthma control<br>
+                        <strong>Tagalog:</strong> Prevention ng allergy at hika. Uminom bago matulog. Maintenance ito, hindi pang-emergency.
+                        <div class="warning">⚠️ Not for acute asthma attacks. For prevention only.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'nasacort')">☆</button>
+                    <div class="medicine-name">Nasacort / Flonase</div>
+                    <div class="medicine-generic">Nasal Steroid Spray</div>
+                    <span class="category-badge">Nasal Spray</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa mataas na barado ang ilong</div>
+                    <div class="medicine-price">₱400-600 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 2 sprays per nostril once daily<br>
+                        <strong>For:</strong> Severe allergic rhinitis, nasal congestion<br>
+                        <strong>Benefits:</strong> Very effective for persistent symptoms<br>
+                        <strong>Tagalog:</strong> Spray sa ilong bawat araw. Tumatagal ng ilang araw bago mag-full effect. Para sa malakas na allergy.
+                        <div class="warning">⚠️ Takes 3-7 days to work fully. Not for immediate relief.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'calamine')">☆</button>
+                    <div class="medicine-name">Calamine Lotion</div>
+                    <div class="medicine-generic">Calamine + Zinc Oxide</div>
+                    <span class="category-badge">Topical</span>
+                    <span class="category-badge">Anti-itch</span>
+                    <div class="medicine-use">Para sa pantal at kati</div>
+                    <div class="medicine-price">₱80-120 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply to affected area 3-4 times daily<br>
+                        <strong>For:</strong> Insect bites, poison ivy, chickenpox, rashes<br>
+                        <strong>Tagalog:</strong> Ipahid sa makating balat. Safe kahit para sa bata. Classic pink lotion para sa pantal.
+                    </div>
+                </div>
+            </div>
+            
+            <div id="eyeear-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Eye Medicines</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'systane')">☆</button>
+                    <div class="medicine-name">Systane / Refresh Tears</div>
+                    <div class="medicine-generic">Artificial Tears</div>
+                    <span class="category-badge">Eye Drops</span>
+                    <span class="category-badge">Lubricant</span>
+                    <div class="medicine-use">Para sa dry eyes o tuyo ang mata</div>
+                    <div class="medicine-price">₱250-350 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> 1-2 drops per eye as needed<br>
+                        <strong>For:</strong> Dry eyes, eye strain, computer use<br>
+                        <strong>Tagalog:</strong> Lubricate ng mata. Safe gamitin kahit ilang beses sa isang araw. Maganda para sa mga laging nakaharap sa computer.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'alcaine')">☆</button>
+                    <div class="medicine-name">Alcaine / Pontocaine</div>
+                    <div class="medicine-generic">Antibiotic Eye Drops</div>
+                    <span class="category-badge">Eye Drops</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa sore eyes / conjunctivitis</div>
+                    <div class="medicine-price">₱150-250 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1-2 drops every 2-4 hours (as prescribed)<br>
+                        <strong>For:</strong> Bacterial eye infections, pink eye<br>
+                        <strong>Side Effects:</strong> Temporary stinging, blurred vision<br>
+                        <strong>Tagalog:</strong> Para sa sore eyes na may infection. Kailangan ng reseta ng doctor. Gamitin ng buong prescribed days kahit gumaling na.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Complete the full course. Highly contagious - wash hands!</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'moxiflox')">☆</button>
+                    <div class="medicine-name">Moxiflox / Vigamox</div>
+                    <div class="medicine-generic">Moxifloxacin Eye Drops</div>
+                    <span class="category-badge">Eye Drops</span>
+                    <span class="category-badge">Antibiotic</span>
+                    <div class="medicine-use">Para sa bacterial eye infection</div>
+                    <div class="medicine-price">₱300-450 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 drop 3 times daily for 7 days<br>
+                        <strong>For:</strong> Bacterial conjunctivitis<br>
+                        <strong>Tagalog:</strong> Malakas na antibiotic drops para sa mata. Kailangan ng reseta. 3 beses lang sa isang araw.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Don't share towels or pillows!</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'rohto')">☆</button>
+                    <div class="medicine-name">Rohto / Visine</div>
+                    <div class="medicine-generic">Eye Redness Relief Drops</div>
+                    <span class="category-badge">Eye Drops</span>
+                    <span class="category-badge">Whitening</span>
+                    <div class="medicine-use">Para sa pula ang mata</div>
+                    <div class="medicine-price">₱150-200 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> 1-2 drops up to 4 times daily<br>
+                        <strong>For:</strong> Red, bloodshot eyes<br>
+                        <strong>Tagalog:</strong> Pumuputi ang mata. Huwag gamitin ng matagal - maaaring mas lumala. Para lang sa occasional use.
+                        <div class="warning">⚠️ For occasional use only. Prolonged use can worsen redness (rebound effect).</div>
+                    </div>
+                </div>
+                
+                <div class="section-title">Ear Medicines</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'cerumenex')">☆</button>
+                    <div class="medicine-name">Cerumenex / A-Cerumen</div>
+                    <div class="medicine-generic">Ear Wax Removal Drops</div>
+                    <span class="category-badge">Ear Drops</span>
+                    <span class="category-badge">Wax Removal</span>
+                    <div class="medicine-use">Para sa baradong tenga dahil sa tutuli</div>
+                    <div class="medicine-price">₱200-300 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> 5-10 drops, let sit for 15 mins, rinse with warm water<br>
+                        <strong>For:</strong> Earwax buildup, clogged ears<br>
+                        <strong>Tagalog:</strong> Tumutulong matunaw ang tutuli. Ilagay, maghintay ng 15 minutes, tapos hugasan ng lukewarm water. Kung hindi pa rin gumana, pumunta sa ENT doctor.
+                        <div class="warning">⚠️ Don't use if ear is infected or perforated eardrum.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'otikof')">☆</button>
+                    <div class="medicine-name">Otikof / Otiflox</div>
+                    <div class="medicine-generic">Ofloxacin Ear Drops</div>
+                    <span class="category-badge">Ear Drops</span>
+                    <span class="category-badge">Antibiotic</span>
+                    <div class="medicine-use">Para sa ear infection</div>
+                    <div class="medicine-price">₱150-250 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 5-10 drops 2 times daily for 7-10 days<br>
+                        <strong>For:</strong> Bacterial ear infections (otitis externa/media)<br>
+                        <strong>Side Effects:</strong> Temporary discomfort, itching<br>
+                        <strong>Tagalog:</strong> Antibiotic drops para sa impeksyon ng tenga. Kailangan ng reseta. Tapusin ang lahat ng gamot kahit gumaling na.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Warm bottle in hands before use. Complete full course.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'ciprodex')">☆</button>
+                    <div class="medicine-name">Ciprodex</div>
+                    <div class="medicine-generic">Ciprofloxacin + Dexamethasone Ear Drops</div>
+                    <span class="category-badge">Ear Drops</span>
+                    <span class="category-badge">Antibiotic + Steroid</span>
+                    <div class="medicine-use">Para sa swimmer's ear at ear infection</div>
+                    <div class="medicine-price">₱400-600 per bottle</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 4 drops twice daily for 7 days<br>
+                        <strong>For:</strong> Swimmer's ear, infected ear canal<br>
+                        <strong>Benefits:</strong> Combination antibiotic + anti-inflammatory<br>
+                        <strong>Tagalog:</strong> Combination ng antibiotic at pampababa ng pamamaga. Maganda para sa masakit na swimmer's ear.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Don't use with perforated eardrum.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'debrox')">☆</button>
+                    <div class="medicine-name">Debrox</div>
+                    <div class="medicine-generic">Carbamide Peroxide Ear Drops</div>
+                    <span class="category-badge">Ear Drops</span>
+                    <span class="category-badge">OTC</span>
+                    <div class="medicine-use">Para sa tutuli at malinis ang tenga</div>
+                    <div class="medicine-price">₱250-350 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> 5-10 drops, twice daily for up to 4 days<br>
+                        <strong>For:</strong> Earwax removal, ear cleaning<br>
+                        <strong>Tagalog:</strong> Safe na ear drops para tanggalin ang tutuli. Mayroon kang maririnig na bubbles - normal lang yan. Kung barado pa rin after 4 days, pumunta sa doctor.
+                    </div>
+                </div>
+            </div>
+            
+            <div id="dental-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Dental & Oral Care</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'sensodyne')">☆</button>
+                    <div class="medicine-name">Sensodyne</div>
+                    <div class="medicine-generic">Potassium Nitrate Toothpaste</div>
+                    <span class="category-badge">Toothpaste</span>
+                    <span class="category-badge">Sensitive Teeth</span>
+                    <div class="medicine-use">Para sa ngilo o sensitive teeth</div>
+                    <div class="medicine-price">₱150-200 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Brush twice daily for 2 minutes<br>
+                        <strong>Benefits:</strong> Reduces tooth sensitivity, strengthens enamel<br>
+                        <strong>How it works:</strong> Takes 2-4 weeks for full effect<br>
+                        <strong>Tagalog:</strong> Para sa mga nangangilo ang ngipin. Kailangan gamitin ng tuloy-tuloy, tumatagal ng 2-4 linggo bago lumakas ang effect.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'orajel')">☆</button>
+                    <div class="medicine-name">Orajel / Dentol</div>
+                    <div class="medicine-generic">Benzocaine Oral Gel</div>
+                    <span class="category-badge">Oral Gel</span>
+                    <span class="category-badge">Pain Relief</span>
+                    <div class="medicine-use">Para sa sakit ng ngipin at singaw</div>
+                    <div class="medicine-price">₱100-150 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply small amount to affected area up to 4 times daily<br>
+                        <strong>For:</strong> Toothache, canker sores, mouth ulcers, teething<br>
+                        <strong>Duration:</strong> Relief lasts 15-20 minutes<br>
+                        <strong>Tagalog:</strong> Numbing gel para sa masakit na ngipin o singaw. Temporary relief lang. Kailangan pa rin pumunta sa dentist para sa toothache.
+                        <div class="warning">⚠️ Temporary relief only. See dentist for persistent toothache.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'bactidol')">☆</button>
+                    <div class="medicine-name">Bactidol</div>
+                    <div class="medicine-generic">Hexetidine Mouthwash</div>
+                    <span class="category-badge">Mouthwash</span>
+                    <span class="category-badge">Antibacterial</span>
+                    <div class="medicine-use">Para sa sakit ng lalamunan at mouth infection</div>
+                    <div class="medicine-price">₱150-200 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Gargle 15ml for 30 seconds, 2-3 times daily<br>
+                        <strong>For:</strong> Sore throat, mouth infections, after dental procedures<br>
+                        <strong>Tagalog:</strong> Mag-gargle after kumain. Huwag lunukin. Huwag mag-rinse ng tubig after gargle para mas effective. Red ang lasa.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'pyralvex')">☆</button>
+                    <div class="medicine-name">Pyralvex</div>
+                    <div class="medicine-generic">Rhubarb + Salicylic Acid Solution</div>
+                    <span class="category-badge">Oral Solution</span>
+                    <span class="category-badge">Ulcers</span>
+                    <div class="medicine-use">Para sa singaw at mouth ulcers</div>
+                    <div class="medicine-price">₱200-300 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply with cotton bud 3-4 times daily<br>
+                        <strong>For:</strong> Canker sores, mouth ulcers, denture sores<br>
+                        <strong>Side Effects:</strong> Stings when applied (normal)<br>
+                        <strong>Tagalog:</strong> Ipahid sa singaw gamit ang cotton bud. Masakit konti pero mabilis gumaling. Huwag kainin o inumin ng 30 minutes after application.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'dequadin')">☆</button>
+                    <div class="medicine-name">Dequadin Lozenges</div>
+                    <div class="medicine-generic">Dequalinium Chloride</div>
+                    <span class="category-badge">Lozenges</span>
+                    <span class="category-badge">Antibacterial</span>
+                    <div class="medicine-use">Para sa mouth at throat infections</div>
+                    <div class="medicine-price">₱8-10 per lozenge</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 1 lozenge every 2-3 hours, max 8 per day<br>
+                        <strong>For:</strong> Oral infections, thrush, sore throat<br>
+                        <strong>Tagalog:</strong> Pasubo hanggang matunaw. Huwag nguyain. Antibacterial at antifungal. Mas malakas kaysa Strepsils.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'betadine-gargle')">☆</button>
+                    <div class="medicine-name">Betadine Gargle</div>
+                    <div class="medicine-generic">Povidone-Iodine Gargle</div>
+                    <span class="category-badge">Mouthwash</span>
+                    <span class="category-badge">Antiseptic</span>
+                    <div class="medicine-use">Para sa throat infections</div>
+                    <div class="medicine-price">₱150-200 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Dilute 1:2 with water, gargle for 30 seconds<br>
+                        <strong>For:</strong> Sore throat, mouth infections, oral hygiene<br>
+                        <strong>Tagalog:</strong> Haluan ng tubig bago gamitin. Mag-gargle 30 seconds tapos itago. Very effective antiseptic. Brown ang kulay.
+                        <div class="warning">⚠️ Don't use if allergic to iodine. Don't swallow.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'difflam')">☆</button>
+                    <div class="medicine-name">Difflam</div>
+                    <div class="medicine-generic">Benzydamine Spray/Gargle</div>
+                    <span class="category-badge">Spray</span>
+                    <span class="category-badge">Anti-inflammatory</span>
+                    <div class="medicine-use">Para sa sore throat at mouth pain</div>
+                    <div class="medicine-price">₱250-350 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> 4-8 sprays or 15ml gargle every 1.5-3 hours<br>
+                        <strong>For:</strong> Sore throat, mouth ulcers, dental procedures<br>
+                        <strong>Benefits:</strong> Pain relief + anti-inflammatory<br>
+                        <strong>Tagalog:</strong> Spray directly sa throat o mag-gargle. Medyo mahal pero very effective para sa masakit na lalamunan.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'corsodyl')">☆</button>
+                    <div class="medicine-name">Corsodyl</div>
+                    <div class="medicine-generic">Chlorhexidine Mouthwash</div>
+                    <span class="category-badge">Mouthwash</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa gum disease at after dental surgery</div>
+                    <div class="medicine-price">₱200-300 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Rinse 10ml for 1 minute twice daily<br>
+                        <strong>For:</strong> Gum disease, gingivitis, after tooth extraction<br>
+                        <strong>Side Effects:</strong> May stain teeth if used long-term<br>
+                        <strong>Tagalog:</strong> Medical-grade mouthwash. Huwag gamitin ng more than 2 weeks unless doctor advised. Pwedeng mag-stain ng ngipin.
+                        <div class="warning">⚠️ Short-term use only. May cause brown staining with prolonged use.</div>
+                    </div>
+                </div>
+            </div>
+            
+                    </div>
+                </div>
+            </div>
+            
+            <div id="skin-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Acne & Pimple Treatments</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'benzoyl')">☆</button>
+                    <div class="medicine-name">Benzoyl Peroxide Gel</div>
+                    <div class="medicine-generic">Benzoyl Peroxide 2.5%-10% (Benzac, Panoxyl)</div>
+                    <span class="category-badge">Acne</span>
+                    <span class="category-badge">OTC</span>
+                    <div class="medicine-use">Para sa pimples at acne</div>
+                    <div class="medicine-price">₱250-400 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply thin layer to affected areas once or twice daily<br>
+                        <strong>Benefits:</strong> Kills acne bacteria, unclogs pores<br>
+                        <strong>Side Effects:</strong> Dryness, peeling, redness (start with 2.5%)<br>
+                        <strong>Tagalog:</strong> Ipahid ng manipis sa may pimples. Simulan sa 2.5% muna. Pwedeng matuyo ang balat kaya mag-moisturizer din. Tumatagal ng 4-6 weeks bago makita ang results.
+                        <div class="warning">⚠️ May bleach clothing! Use white towels. Apply sunscreen during day.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'tretinoin')">☆</button>
+                    <div class="medicine-name">Tretinoin Cream</div>
+                    <div class="medicine-generic">Tretinoin 0.025%-0.05% (Retin-A)</div>
+                    <span class="category-badge">Acne</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa acne at anti-aging</div>
+                    <div class="medicine-price">₱300-600 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply pea-sized amount at night, 2-3 times per week initially<br>
+                        <strong>Benefits:</strong> Treats acne, reduces wrinkles, evens skin tone<br>
+                        <strong>Side Effects:</strong> Initial purging, dryness, peeling<br>
+                        <strong>Tagalog:</strong> Gabi lang gamitin. Start slowly - 2-3 beses per week lang muna. Mag-purge muna ang skin (lalo lalabas pimples) for 4-6 weeks bago gumanda. KAILANGAN ng sunscreen sa umaga!
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. NOT for pregnant/breastfeeding. Must use sunscreen!</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'clindamycin')">☆</button>
+                    <div class="medicine-name">Clindamycin Gel</div>
+                    <div class="medicine-generic">Clindamycin Phosphate 1% (Dalacin-T)</div>
+                    <span class="category-badge">Acne</span>
+                    <span class="category-badge">Antibiotic</span>
+                    <div class="medicine-use">Para sa inflammatory acne</div>
+                    <div class="medicine-price">₱400-600 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply thin layer twice daily<br>
+                        <strong>For:</strong> Moderate to severe acne with inflammation<br>
+                        <strong>Tagalog:</strong> Antibiotic gel para sa acne. 2 beses sa isang araw. Usually pinagsasama with benzoyl peroxide for better results.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Don't use alone - bacteria may become resistant.</div>
+                    </div>
+                </div>
+                
+                <div class="section-title">Eczema & Dry Skin</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'hydrocortisone')">☆</button>
+                    <div class="medicine-name">Hydrocortisone Cream</div>
+                    <div class="medicine-generic">Hydrocortisone 1%</div>
+                    <span class="category-badge">Steroid</span>
+                    <span class="category-badge">OTC</span>
+                    <div class="medicine-use">Para sa pantal, kati, at eczema</div>
+                    <div class="medicine-price">₱100-200 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply thin layer 2-3 times daily for up to 7 days<br>
+                        <strong>For:</strong> Mild eczema, rashes, insect bites, allergic skin reactions<br>
+                        <strong>Tagalog:</strong> Mild steroid cream para sa pantal at kati. Safe para sa OTC. Huwag gamitin ng more than 7 days without doctor. Huwag sa mukha unless doctor advised.
+                        <div class="warning">⚠️ Don't use on face or groin without doctor advice. Max 7 days continuous use.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'betnovate')">☆</button>
+                    <div class="medicine-name">Betnovate / Betamethasone</div>
+                    <div class="medicine-generic">Betamethasone 0.1%</div>
+                    <span class="category-badge">Steroid</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa mataas na eczema at psoriasis</div>
+                    <div class="medicine-price">₱200-350 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply thin layer 1-2 times daily (as prescribed)<br>
+                        <strong>For:</strong> Severe eczema, psoriasis, dermatitis<br>
+                        <strong>Side Effects:</strong> Skin thinning with prolonged use<br>
+                        <strong>Tagalog:</strong> Malakas na steroid. Kailangan ng reseta. Huwag gamitin ng matagal. Hindi para sa mukha. Follow doctor's instructions exactly.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Strong steroid - can thin skin with overuse.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'cetaphil')">☆</button>
+                    <div class="medicine-name">Cetaphil / CeraVe</div>
+                    <div class="medicine-generic">Moisturizing Cream/Lotion</div>
+                    <span class="category-badge">Moisturizer</span>
+                    <span class="category-badge">Sensitive Skin</span>
+                    <div class="medicine-use">Para sa tuyo at sensitive skin</div>
+                    <div class="medicine-price">₱400-800 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply liberally 2-3 times daily, especially after bathing<br>
+                        <strong>Benefits:</strong> Repairs skin barrier, retains moisture<br>
+                        <strong>Tagalog:</strong> Medical-grade moisturizer. Walang fragrance, hypoallergenic. Maganda para sa eczema at very dry skin. Apply habang wet pa ang skin after ligo.
+                    </div>
+                </div>
+                
+                <div class="section-title">Fungal & Other Skin Conditions</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'terbinafine')">☆</button>
+                    <div class="medicine-name">Terbinafine Cream</div>
+                    <div class="medicine-generic">Terbinafine 1% (Lamisil)</div>
+                    <span class="category-badge">Anti-fungal</span>
+                    <div class="medicine-use">Para sa hadhad at fungal infection</div>
+                    <div class="medicine-price">₱200-350 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply once or twice daily for 1-2 weeks<br>
+                        <strong>For:</strong> Athlete's foot, ringworm, jock itch<br>
+                        <strong>Benefits:</strong> More effective than clotrimazole, shorter treatment<br>
+                        <strong>Tagalog:</strong> Mas mabilis gumana kaysa clotrimazole. Once or twice daily lang. Tapusin ang buong treatment kahit nawala na ang pantal.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'ketoconazole')">☆</button>
+                    <div class="medicine-name">Ketoconazole Cream/Shampoo</div>
+                    <div class="medicine-generic">Ketoconazole 2% (Nizoral)</div>
+                    <span class="category-badge">Anti-fungal</span>
+                    <div class="medicine-use">Para sa balakubak at fungal infections</div>
+                    <div class="medicine-price">₱250-400 per bottle/tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Shampoo - 2x per week; Cream - once daily<br>
+                        <strong>For:</strong> Dandruff, seborrheic dermatitis, fungal skin infections<br>
+                        <strong>Tagalog:</strong> Para sa balakubak - gamitin 2 beses per week. Hayaan sa ulo ng 5 minutes bago hugasan. Para sa fungal skin infection, cream version.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'salicylic')">☆</button>
+                    <div class="medicine-name">Salicylic Acid Solution</div>
+                    <div class="medicine-generic">Salicylic Acid 17% (Compound W)</div>
+                    <span class="category-badge">Wart Removal</span>
+                    <div class="medicine-use">Para sa kulugo at tigyawat</div>
+                    <div class="medicine-price">₱200-350 per bottle</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply to wart once daily, cover with bandage<br>
+                        <strong>For:</strong> Common warts, plantar warts<br>
+                        <strong>Duration:</strong> May take 4-12 weeks<br>
+                        <strong>Tagalog:</strong> Para tanggalin ang kulugo. Pahiran bawat gabi, tapos takpan ng band-aid. Tumatagal ng ilang linggo. Kung sa foot (plantar wart), mas matagal.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'permethrin')">☆</button>
+                    <div class="medicine-name">Permethrin Cream</div>
+                    <div class="medicine-generic">Permethrin 5% (Elimite)</div>
+                    <span class="category-badge">Anti-parasitic</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa galis (scabies)</div>
+                    <div class="medicine-price">₱300-500 per tube</div>
+                    <div class="details">
+                        <strong>Usage:</strong> Apply all over body from neck down, leave 8-14 hours, rinse<br>
+                        <strong>For:</strong> Scabies (galis)<br>
+                        <strong>Treatment:</strong> Repeat after 1 week if needed<br>
+                        <strong>Tagalog:</strong> Para sa galis. Ipahid sa buong katawan maliban sa mukha. Hayaan overnight (8-14 hours) tapos ligo. Lahat ng tao sa bahay dapat gamutin. Labhan lahat ng kumot at damit sa mainit na tubig.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Treat all household members. Wash all linens in hot water.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="sleep-tab" class="tab-content" style="display:none;">
+                <div class="section-title">Sleep Aids & Insomnia</div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'melatonin')">☆</button>
+                    <div class="medicine-name">Melatonin</div>
+                    <div class="medicine-generic">Melatonin 3mg-10mg</div>
+                    <span class="category-badge">Sleep</span>
+                    <span class="category-badge">OTC</span>
+                    <div class="medicine-use">Para sa hirap makatulog</div>
+                    <div class="medicine-price">₱10-20 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 3-10mg, 30-60 minutes before bedtime<br>
+                        <strong>Benefits:</strong> Natural sleep hormone, non-habit forming<br>
+                        <strong>Side Effects:</strong> Grogginess, vivid dreams<br>
+                        <strong>Tagalog:</strong> Natural hormone para sa sleep. Uminom 30-60 minutes bago matulog. Hindi nakakasanay. Maganda para sa jet lag o shift work. Simulan sa 3mg muna.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'diphenhydramine')">☆</button>
+                    <div class="medicine-name">Diphenhydramine (Sleep)</div>
+                    <div class="medicine-generic">Diphenhydramine 25mg (same as Benadryl)</div>
+                    <span class="category-badge">Sleep</span>
+                    <span class="category-badge">OTC</span>
+                    <div class="medicine-use">Para sa occasional sleeplessness</div>
+                    <div class="medicine-price">₱8-10 per capsule</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 25-50mg at bedtime<br>
+                        <strong>Duration:</strong> Works for 4-6 hours<br>
+                        <strong>Side Effects:</strong> Next-day drowsiness, dry mouth<br>
+                        <strong>Tagalog:</strong> Same gamot ng Benadryl pero ginagamit for sleep. Mabilis makatulog. Minsan may hangover effect kinabukasan. For occasional use lang, huwag araw-araw.
+                        <div class="warning">⚠️ For occasional use only. Not for chronic insomnia. May cause next-day grogginess.</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'valerian')">☆</button>
+                    <div class="medicine-name">Valerian Root</div>
+                    <div class="medicine-generic">Valerian Extract (Herbal)</div>
+                    <span class="category-badge">Sleep</span>
+                    <span class="category-badge">Herbal</span>
+                    <div class="medicine-use">Natural sleep aid</div>
+                    <div class="medicine-price">₱300-500 per bottle (60 caps)</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 400-900mg, 30 minutes to 2 hours before bed<br>
+                        <strong>Benefits:</strong> Natural, mild sedative effect<br>
+                        <strong>Onset:</strong> May take 2-4 weeks for full effect<br>
+                        <strong>Tagalog:</strong> Herbal supplement para sa sleep. Mild effect lang. Hindi instant, kailangan regular intake ng 2-4 weeks. Safe at natural.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'chamomile')">☆</button>
+                    <div class="medicine-name">Chamomile Tea</div>
+                    <div class="medicine-generic">Chamomile Extract (Herbal)</div>
+                    <span class="category-badge">Sleep</span>
+                    <span class="category-badge">Herbal</span>
+                    <div class="medicine-use">Relaxing tea para sa sleep</div>
+                    <div class="medicine-price">₱150-300 per box</div>
+                    <div class="details">
+                        <strong>Usage:</strong> 1 cup 30-45 minutes before bedtime<br>
+                        <strong>Benefits:</strong> Calming, reduces anxiety, promotes sleep<br>
+                        <strong>Tagalog:</strong> Relaxing tea. Uminom bago matulog. Mild calming effect. Safe at walang side effects. Pwede sa buntis.
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'zolpidem')">☆</button>
+                    <div class="medicine-name">Zolpidem</div>
+                    <div class="medicine-generic">Zolpidem 5mg-10mg (Ambien, Stilnox)</div>
+                    <span class="category-badge">Sleep</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa chronic insomnia</div>
+                    <div class="medicine-price">₱40-60 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 5-10mg immediately before bedtime<br>
+                        <strong>Duration:</strong> Short-term use only (2-4 weeks)<br>
+                        <strong>Side Effects:</strong> Memory problems, sleepwalking, dependence<br>
+                        <strong>Tagalog:</strong> Malakas na sleeping pill. Kailangan ng reseta. For severe insomnia lang. Nakaka-habit forming. Short-term use lang dapat.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Habit-forming. Only take if you can sleep 7-8 hours. Don't combine with alcohol!</div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <button class="favorite-btn" onclick="toggleFavorite(event, 'mirtazapine')">☆</button>
+                    <div class="medicine-name">Mirtazapine (Low Dose)</div>
+                    <div class="medicine-generic">Mirtazapine 7.5mg-15mg</div>
+                    <span class="category-badge">Sleep</span>
+                    <span class="category-badge">Prescription</span>
+                    <div class="medicine-use">Para sa insomnia with depression/anxiety</div>
+                    <div class="medicine-price">₱20-30 per tablet</div>
+                    <div class="details">
+                        <strong>Dosage:</strong> 7.5-15mg at bedtime (doctor prescribed)<br>
+                        <strong>Benefits:</strong> Improves sleep, increases appetite, less side effects than other antidepressants<br>
+                        <strong>Side Effects:</strong> Weight gain, increased appetite<br>
+                        <strong>Tagalog:</strong> Antidepressant pero low dose ginagamit for sleep. Tumutulong sa anxiety din. May weight gain effect. Kailangan ng psychiatric prescription.
+                        <div class="warning">⚠️ PRESCRIPTION REQUIRED. Antidepressant - needs psychiatrist prescription.</div>
+                    </div>
+                </div>
+                
+                <div class="section-title">💤 Sleep Hygiene Tips</div>
+                <div class="medicine-card" style="cursor: default;">
+                    <div style="font-size: 11px; line-height: 1.8;">
+                        <strong>Natural ways to improve sleep (walang gamot):</strong><br><br>
+                        ✓ Fixed sleep schedule - same time gising at tulog<br>
+                        ✓ No screens 1 hour before bed<br>
+                        ✓ Cool, dark, quiet room<br>
+                        ✓ No caffeine after 2pm<br>
+                        ✓ Exercise regularly (pero not before bedtime)<br>
+                        ✓ No heavy meals 3 hours before sleep<br>
+                        ✓ Warm bath 1-2 hours before bed<br>
+                        ✓ Reading or meditation para relax<br>
+                        ✓ Use bed for sleep only (not work or phone)<br><br>
+                        <strong>⚠️ Kailan pumunta sa doctor:</strong><br>
+                        • Hindi makatulog ng more than 3 weeks<br>
+                        • Snoring with pauses in breathing<br>
+                        • Restless legs syndrome<br>
+                        • Sleep affecting daily function
+                    </div>
+                </div>
+            </div>
+            
+            <div id="tools-tab" class="tab-content" style="display:none;">
+                <div class="section-title">🌟 My Favorites</div>
+                <div id="favorites-list">
+                    <div style="text-align: center; padding: 20px; color: #95a5a6; font-size: 12px;">
+                        Tap the ☆ on any medicine to add to favorites
+                    </div>
+                </div>
+                
+                <div class="section-title">⏰ Medicine Reminders</div>
+                <div class="timer-section">
+                    <strong style="font-size: 12px;">Set Medicine Timer</strong>
+                    <div style="font-size: 11px; color: #555; margin-top: 4px;">Mag-set ng reminder para sa inyong gamot</div>
+                    <div class="timer-controls">
+                        <button class="start-timer" onclick="setTimer(4)">4 hours</button>
+                        <button class="start-timer" onclick="setTimer(6)">6 hours</button>
+                        <button class="start-timer" onclick="setTimer(8)">8 hours</button>
+                        <button class="start-timer" onclick="setTimer(12)">12 hours</button>
+                    </div>
+                    <div id="active-timers" class="active-timers"></div>
+                </div>
+                
+                <div class="section-title">🩺 Symptom Checker</div>
+                <div class="symptom-checker">
+                    <strong style="font-size: 12px;">Ano ang nararamdaman mo?</strong>
+                    <div style="margin-top: 8px;">
+                        <button class="symptom-btn" onclick="checkSymptom('headache')">Sakit ng ulo</button>
+                        <button class="symptom-btn" onclick="checkSymptom('fever')">Lagnat</button>
+                        <button class="symptom-btn" onclick="checkSymptom('cough')">Ubo</button>
+                        <button class="symptom-btn" onclick="checkSymptom('cold')">Sipon</button>
+                        <button class="symptom-btn" onclick="checkSymptom('stomachache')">Sakit ng tiyan</button>
+                        <button class="symptom-btn" onclick="checkSymptom('diarrhea')">LBM/Pagtatae</button>
+                        <button class="symptom-btn" onclick="checkSymptom('constipation')">Tibi</button>
+                        <button class="symptom-btn" onclick="checkSymptom('bodyache')">Sakit ng katawan</button>
+                        <button class="symptom-btn" onclick="checkSymptom('sore-throat')">Sakit ng lalamunan</button>
+                        <button class="symptom-btn" onclick="checkSymptom('toothache')">Sakit ng ngipin</button>
+                        <button class="symptom-btn" onclick="checkSymptom('period-pain')">Sakit ng regla</button>
+                    </div>
+                    <div id="symptom-result"></div>
+                </div>
+                
+                <div class="section-title">📊 Medicine History Log</div>
+                <div class="timer-section" style="background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);">
+                    <strong style="font-size: 12px;">Track Your Medicine Usage</strong>
+                    <div style="font-size: 11px; color: #555; margin-top: 4px; margin-bottom: 8px;">I-log ang inyong iniinom na gamot</div>
+                    <div style="margin-bottom: 6px;">
+                        <label style="font-size: 11px;">Medicine Name:</label><br>
+                        <input type="text" id="medName" placeholder="E.g. Biogesic" style="width: 100%; padding: 8px; border: 2px solid #8ec5fc; border-radius: 6px; font-size: 12px; margin-top: 4px;">
+                    </div>
+                    <div style="margin-bottom: 6px;">
+                        <label style="font-size: 11px;">Dose & Notes:</label><br>
+                        <input type="text" id="medDose" placeholder="E.g. 1 tablet, for headache" style="width: 100%; padding: 8px; border: 2px solid #8ec5fc; border-radius: 6px; font-size: 12px; margin-top: 4px;">
+                    </div>
+                    <button onclick="logMedicine()" style="width: 100%; padding: 10px; background: #8ec5fc; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Log Medicine</button>
+                    <div id="medicine-log" style="margin-top: 10px; max-height: 200px; overflow-y: auto;"></div>
+                </div>
+                
+                <div class="section-title">🌙 Dark Mode</div>
+                <div class="timer-section" style="background: linear-gradient(135deg, #434343 0%, #000000 100%);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong style="font-size: 12px; color: white;">Toggle Dark Mode</strong>
+                            <div style="font-size: 11px; color: #ccc; margin-top: 4px;">Easier on eyes at night</div>
+                        </div>
+                        <label style="position: relative; display: inline-block; width: 50px; height: 26px;">
+                            <input type="checkbox" id="darkModeToggle" onclick="toggleDarkMode()" style="opacity: 0; width: 0; height: 0;">
+                            <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 26px;"></span>
+                            <span style="position: absolute; content: ''; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="section-title">🚑 First Aid Guide</div>
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">🔥 Fever / Lagnat</div>
+                    <div class="medicine-use">Habang hinihintay ang gamot</div>
+                    <div class="details">
+                        <strong>Immediate Actions:</strong><br>
+                        1. Hubarin ang makapal na damit, magsuot ng manipis<br>
+                        2. Mag-sponge bath ng lukewarm water (hindi cold!)<br>
+                        3. Uminom ng maraming tubig<br>
+                        4. Magpahinga sa cool room<br>
+                        5. Apply cool compress sa noo at kilikili<br>
+                        <strong>⚠️ Doctor agad kung:</strong> 40°C or higher, seizures, hindi makahinga, sanggol under 3 months
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">🩸 Cuts & Wounds / Sugat</div>
+                    <div class="medicine-use">Paano mag-first aid</div>
+                    <div class="details">
+                        <strong>Steps:</strong><br>
+                        1. Hugasan ang kamay muna<br>
+                        2. Pigilan ang bleeding - press with clean cloth for 10 mins<br>
+                        3. Hugasan ang sugat ng running water at sabon<br>
+                        4. Apply antiseptic (Betadine) kung meron<br>
+                        5. Cover with bandage<br>
+                        <strong>⚠️ Hospital agad kung:</strong> Malalim, hindi humihinto ang bleeding, may dumi na hindi maaalis, animal bite
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">🔥 Burns / Paso</div>
+                    <div class="medicine-use">Ano ang gagawin</div>
+                    <div class="details">
+                        <strong>Immediate Actions:</strong><br>
+                        1. Hugasan ng cool running water for 10-20 minutes<br>
+                        2. Alisin ang singsing o hikaw kung namaga<br>
+                        3. Cover with clean, dry cloth<br>
+                        4. Uminom ng pain reliever<br>
+                        <strong>HUWAG:</strong> Gumamit ng ice, toothpaste, butter, o soy sauce!<br>
+                        <strong>⚠️ Hospital agad kung:</strong> Malaki ang sunog, may blisters, sunog sa mukha/joints
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">🤮 Choking / Nabilaok</div>
+                    <div class="medicine-use">Emergency procedure</div>
+                    <div class="details">
+                        <strong>For Adults:</strong><br>
+                        1. Encourage to cough kung makakaubo pa<br>
+                        2. 5 back blows (slap between shoulder blades)<br>
+                        3. 5 abdominal thrusts (Heimlich maneuver)<br>
+                        4. Repeat until lumabas ang object<br>
+                        <strong>For Babies:</strong> Face down on your arm, 5 back blows, then 5 chest thrusts<br>
+                        <strong>⚠️ Call 911 kung hindi gumana!</strong>
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">😵 Fainting / Nahimatay</div>
+                    <div class="medicine-use">Paano tumulong</div>
+                    <div class="details">
+                        <strong>Steps:</strong><br>
+                        1. Ihiga sa flat surface<br>
+                        2. Itaas ang paa 12 inches higher than head<br>
+                        3. Loosen tight clothing<br>
+                        4. Check breathing at pulse<br>
+                        5. Kung gising na, huwag muna pagtayuin agad<br>
+                        <strong>⚠️ Call 911 kung:</strong> Hindi gumising after 1 minute, hindi makahinga, may sugat
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">🐝 Insect Bites / Kagat ng insekto</div>
+                    <div class="medicine-use">Treatment</div>
+                    <div class="details">
+                        <strong>Steps:</strong><br>
+                        1. Alisin ang stinger kung meron (use card, huwag pisilin)<br>
+                        2. Hugasan ng sabon at tubig<br>
+                        3. Apply cold compress<br>
+                        4. Apply calamine lotion or hydrocortisone cream<br>
+                        <strong>⚠️ Emergency kung:</strong> Difficulty breathing, swelling ng face/throat, hives all over, severe allergic reaction
+                    </div>
+                </div>
+                
+                <div class="medicine-card" onclick="toggleDetails(this)">
+                    <div class="medicine-name">🤢 Food Poisoning / Lason sa pagkain</div>
+                    <div class="medicine-use">Ano ang gagawin</div>
+                    <div class="details">
+                        <strong>Treatment:</strong><br>
+                        1. Uminom ng maraming tubig o oresol<br>
+                        2. Huwag kumain muna ng solid food<br>
+                        3. Pagkatapos ng ilang oras, kumain ng bland food (crackers, bread)<br>
+                        4. Pahinga lang<br>
+                        <strong>⚠️ Hospital agad kung:</strong> May dugo sa dumi, severe dehydration, lagnat over 38.5°C, tumagal ng more than 3 days
+                    </div>
+                </div>
+                
+                <div class="section-title">⚖️ Kids Dosage Calculator</div>
+                <div class="timer-section" style="background: linear-gradient(135deg, #a8e6cf 0%, #88d8b0 100%);">
+                    <strong style="font-size: 12px;">Calculate Child's Medicine Dose</strong>
+                    <div style="font-size: 11px; color: #555; margin-top: 4px; margin-bottom: 8px;">Para sa Paracetamol (Biogesic/Tempra)</div>
+                    <div style="margin-bottom: 6px;">
+                        <label style="font-size: 11px;">Timbang ng bata (kg):</label><br>
+                        <input type="number" id="childWeight" placeholder="Halimbawa: 15" style="width: 100%; padding: 8px; border: 2px solid #27ae60; border-radius: 6px; font-size: 12px; margin-top: 4px;">
+                    </div>
+                    <button onclick="calculateDose()" style="width: 100%; padding: 10px; background: #27ae60; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Calculate Dose</button>
+                    <div id="dose-result" style="margin-top: 10px; font-size: 11px;"></div>
+                </div>
+                
+                <div class="section-title">⚠️ Medicine Interactions</div>
+                <div class="symptom-checker" style="background: linear-gradient(135deg, #ffcccc 0%, #ff9999 100%);">
+                    <strong style="font-size: 12px;">Check if safe to mix medicines</strong>
+                    <div style="font-size: 10px; color: #c0392b; margin-top: 4px; margin-bottom: 8px;">⚠️ Huwag pagsamahin ang mga sumusunod:</div>
+                    
+                    <div class="medicine-card" style="background: white; margin-bottom: 6px; cursor: default;">
+                        <div style="font-size: 11px; line-height: 1.6;">
+                            <strong style="color: #e74c3c;">❌ Paracetamol + Bioflu/Neozep</strong><br>
+                            Bakit: Pareho may Paracetamol - overdose risk!<br>
+                            Solusyon: Choose one only
+                        </div>
+                    </div>
+                    
+                    <div class="medicine-card" style="background: white; margin-bottom: 6px; cursor: default;">
+                        <div style="font-size: 11px; line-height: 1.6;">
+                            <strong style="color: #e74c3c;">❌ Mefenamic + Ibuprofen</strong><br>
+                            Bakit: Pareho NSAIDs - kidney at stomach damage<br>
+                            Solusyon: Use one or the other, not both
+                        </div>
+                    </div>
+                    
+                    <div class="medicine-card" style="background: white; margin-bottom: 6px; cursor: default;">
+                        <div style="font-size: 11px; line-height: 1.6;">
+                            <strong style="color: #e74c3c;">❌ Aspirin + Mefenamic/Ibuprofen</strong><br>
+                            Bakit: Increased bleeding risk<br>
+                            Solusyon: Gap of at least 8 hours
+                        </div>
+                    </div>
+                    
+                    <div class="medicine-card" style="background: white; margin-bottom: 6px; cursor: default;">
+                        <div style="font-size: 11px; line-height: 1.6;">
+                            <strong style="color: #e74c3c;">❌ Metronidazole + Alcohol</strong><br>
+                            Bakit: Severe nausea, vomiting, heart racing<br>
+                            Solusyon: No alcohol during treatment + 3 days after
+                        </div>
+                    </div>
+                    
+                    <div class="medicine-card" style="background: white; margin-bottom: 6px; cursor: default;">
+                        <div style="font-size: 11px; line-height: 1.6;">
+                            <strong style="color: #e74c3c;">❌ Antihistamines + Alcohol</strong><br>
+                            Bakit: Extreme drowsiness, impaired thinking<br>
+                            Solusyon: Avoid alcohol completely
+                        </div>
+                    </div>
+                    
+                    <div class="medicine-card" style="background: white; margin-bottom: 6px; cursor: default;">
+                        <div style="font-size: 11px; line-height: 1.6;">
+                            <strong style="color: #e74c3c;">❌ Atorvastatin + Grapefruit Juice</strong><br>
+                            Bakit: Increases drug levels - muscle damage risk<br>
+                            Solusyon: Avoid grapefruit completely
+                        </div>
+                    </div>
+                    
+                    <div class="medicine-card" style="background: white; margin-bottom: 6px; cursor: default;">
+                        <div style="font-size: 11px; line-height: 1.6;">
+                            <strong style="color: #e74c3c;">❌ Iron Supplements + Tea/Coffee</strong><br>
+                            Bakit: Blocks iron absorption<br>
+                            Solusyon: Take iron with Vitamin C, avoid tea/coffee 2 hours before/after
+                        </div>
+                    </div>
+                    
+                    <div class="medicine-card" style="background: white; margin-bottom: 6px; cursor: default;">
+                        <div style="font-size: 11px; line-height: 1.6;">
+                            <strong style="color: #e74c3c;">❌ Birth Control Pills + Antibiotics</strong><br>
+                            Bakit: Some antibiotics reduce effectiveness<br>
+                            Solusyon: Use backup contraception during antibiotic treatment
+                        </div>
+                    </div>
+                    
+                    <div style="background: #fff3cd; padding: 10px; border-radius: 6px; margin-top: 10px; font-size: 11px; border-left: 4px solid #f39c12;">
+                        <strong>💡 General Rule:</strong><br>
+                        • Huwag mag-self-medicate kung may maintenance medicine<br>
+                        • Sabihan ang doctor ng lahat ng iniinom na gamot<br>
+                        • Basahin ang drug interactions sa package insert<br>
+                        • Kung may tanong, magtanong sa pharmacist
+                    </div>
+                </div>
+                
+                <div class="section-title">📞 Emergency Contacts</div>
+                <div class="medicine-card">
+                    <div class="medicine-name">🚨 Emergency Hotlines</div>
+                    <div style="font-size: 11px; line-height: 1.8; margin-top: 6px;">
+                        <strong>National Emergency Hotline:</strong> 911<br>
+                        <strong>Red Cross:</strong> 143<br>
+                        <strong>PNP Hotline:</strong> 117<br>
+                        <strong>NDRRMC:</strong> (02) 8911-1406<br>
+                        <strong>DOH Health Line:</strong> (02) 8651-7800<br>
+                        <strong>Poison Control:</strong> (02) 8524-1078
+                    </div>
+                </div>
+                
+                <div class="medicine-card">
+                    <div class="medicine-name">🏥 24-Hour Pharmacies (Metro Manila)</div>
+                    <div style="font-size: 11px; line-height: 1.8; margin-top: 6px;">
+                        <strong>Mercury Drug - Main Branches:</strong> Check their website for 24-hour locations<br>
+                        <strong>Watsons - Selected Branches:</strong> SM malls usually have extended hours<br>
+                        <strong>South Star Drug:</strong> Many 24-hour branches<br>
+                        <strong>The Generics Pharmacy:</strong> Selected 24-hour locations<br>
+                        <br>
+                        <em>💡 Tip: Tawagan muna bago pumunta para sigurado na bukas at available ang gamot</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let favorites = JSON.parse(localStorage.getItem('favMeds') || '[]');
+        let timers = [];
+        let medicineLog = JSON.parse(localStorage.getItem('medLog') || '[]');
+        let darkMode = localStorage.getItem('darkMode') === 'true';
+        
+        // Apply dark mode on load
+        if (darkMode) {
+            document.body.style.background = '#1a1a1a';
+            document.querySelector('.container').style.background = '#2d2d2d';
+            document.querySelector('.container').style.color = '#e0e0e0';
+            document.getElementById('darkModeToggle').checked = true;
+        }
+        
+        function showTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.style.display = 'none');
+            
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName + '-tab').style.display = 'block';
+            event.target.classList.add('active');
+            
+            if (tabName === 'tools') {
+                displayFavorites();
+                displayTimers();
+                displayMedicineLog();
+            }
+        }
+        
+        function toggleDetails(card) {
+            const details = card.querySelector('.details');
+            details.classList.toggle('show');
+        }
+        
+        function toggleFavorite(e, medId) {
+            e.stopPropagation();
+            const btn = e.target;
+            const card = btn.closest('.medicine-card');
+            const medName = card.querySelector('.medicine-name').textContent;
+            const medGeneric = card.querySelector('.medicine-generic')?.textContent || '';
+            const medPrice = card.querySelector('.medicine-price')?.textContent || '';
+            
+            const index = favorites.findIndex(f => f.id === medId);
+            
+            if (index > -1) {
+                favorites.splice(index, 1);
+                btn.textContent = '☆';
+            } else {
+                favorites.push({ id: medId, name: medName, generic: medGeneric, price: medPrice });
+                btn.textContent = '★';
+            }
+            
+            localStorage.setItem('favMeds', JSON.stringify(favorites));
+        }
+        
+        function displayFavorites() {
+            const container = document.getElementById('favorites-list');
+            
+            if (favorites.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 20px; color: #95a5a6; font-size: 12px;">Tap the ☆ on any medicine to add to favorites</div>';
+                return;
+            }
+            
+            container.innerHTML = favorites.map(fav => `
+                <div class="medicine-card" style="cursor: default;">
+                    <button class="favorite-btn" onclick="removeFavorite('${fav.id}')">★</button>
+                    <div class="medicine-name">${fav.name}</div>
+                    <div class="medicine-generic">${fav.generic}</div>
+                    <div class="medicine-price">${fav.price}</div>
+                </div>
+            `).join('');
+        }
+        
+        function removeFavorite(medId) {
+            favorites = favorites.filter(f => f.id !== medId);
+            localStorage.setItem('favMeds', JSON.stringify(favorites));
+            displayFavorites();
+            
+            // Update star in other tabs
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                const card = btn.closest('.medicine-card');
+                if (card && !favorites.find(f => card.textContent.includes(f.name))) {
+                    btn.textContent = '☆';
+                }
+            });
+        }
+        
+        function setTimer(hours) {
+            const now = Date.now();
+            const endTime = now + (hours * 60 * 60 * 1000);
+            const timer = { id: Date.now(), hours, endTime };
+            timers.push(timer);
+            
+            alert(`⏰ Timer set! Reminder in ${hours} hours\n\nMag-aalert ang phone mo pagdating ng oras.`);
+            
+            setTimeout(() => {
+                alert(`⏰ TIME TO TAKE MEDICINE!\n\nUminom na ng gamot mo (${hours} hours have passed)`);
+                timers = timers.filter(t => t.id !== timer.id);
+                displayTimers();
+            }, hours * 60 * 60 * 1000);
+            
+            displayTimers();
+        }
+        
+        function displayTimers() {
+            const container = document.getElementById('active-timers');
+            
+            if (timers.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            container.innerHTML = '<strong>Active Timers:</strong><br>' + timers.map(t => {
+                const remaining = Math.ceil((t.endTime - Date.now()) / (60 * 1000));
+                return `• ${t.hours}hr timer - ${remaining} minutes left`;
+            }).join('<br>');
+        }
+        
+        function checkSymptom(symptom) {
+            const result = document.getElementById('symptom-result');
+            const recommendations = {
+                'headache': {
+                    meds: 'Biogesic (Paracetamol) o Mefenamic Acid',
+                    advice: 'Magpahinga sa madilim na kwarto. Uminom ng tubig. Kung madalas ang sakit ng ulo, pumunta sa doctor.'
+                },
+                'fever': {
+                    meds: 'Biogesic (Paracetamol) o Tempra (for kids)',
+                    advice: 'Uminom ng maraming tubig. Magsuot ng manipis na damit. Kung tumaas pa o tumagal ng 3 days, pumunta sa doctor.'
+                },
+                'cough': {
+                    meds: 'Robitussin (may plema) o Lagundi Syrup (herbal)',
+                    advice: 'Uminom ng mainit na tubig. Iwasan ang malamig. Kung may dugo o hirap huminga, emergency na yan.'
+                },
+                'cold': {
+                    meds: 'Neozep, Bioflu, o Decolgen',
+                    advice: 'Magpahinga ng maayos. Uminom ng maraming tubig. Iwasan muna ang aircon.'
+                },
+                'stomachache': {
+                    meds: 'Buscopan (spasm) o Kremil-S (acidic)',
+                    advice: 'Huwag muna kumain ng mabigat. Uminom ng mainit na tubig. Kung sobrang sakit o may lagnat, pumunta sa doctor.'
+                },
+                'diarrhea': {
+                    meds: 'Diatabs o Lomotil. Erceflora (probiotics)',
+                    advice: 'Uminom ng maraming tubig o oresol. Iwasan muna ang dairy. Kung may dugo o lagnat, doctor agad.'
+                },
+                'constipation': {
+                    meds: 'Dulcolax o Senokot',
+                    advice: 'Kumain ng prutas at gulay. Uminom ng maraming tubig. Regular exercise.'
+                },
+                'bodyache': {
+                    meds: 'Alaxan FR, Medicol Advance, o Salonpas (patch)',
+                    advice: 'Magpahinga. Apply hot/cold compress. Gentle stretching.'
+                },
+                'sore-throat': {
+                    meds: 'Strepsils lozenges o Bactidol gargle',
+                    advice: 'Mag-gargle ng warm salt water. Uminom ng mainit na tubig. Iwasan malamig at acidic na pagkain.'
+                },
+                'toothache': {
+                    meds: 'Mefenamic Acid. Pang-emergency lang, pumunta sa dentist',
+                    advice: 'Mag-gargle ng warm salt water. Apply cold compress sa pisngi. Kailangan pumunta sa dentist agad.'
+                },
+                'period-pain': {
+                    meds: 'Medicol Advance, Mefenamic Acid, o Alaxan FR',
+                    advice: 'Apply heating pad sa tiyan. Magpahinga. Light exercise tumutulong din.'
+                }
+            };
+            
+            const rec = recommendations[symptom];
+            if (rec) {
+                result.innerHTML = `
+                    <div class="recommendation">
+                        <strong style="color: #27ae60;">💊 Recommended Medicine:</strong><br>
+                        ${rec.meds}<br><br>
+                        <strong style="color: #e67e22;">💡 Advice / Payo:</strong><br>
+                        ${rec.advice}
+                    </div>
+                `;
+            }
+        }
+        
+        function calculateDose() {
+            const weight = parseFloat(document.getElementById('childWeight').value);
+            const result = document.getElementById('dose-result');
+            
+            if (!weight || weight < 3 || weight > 100) {
+                result.innerHTML = '<div style="color: #e74c3c; background: white; padding: 8px; border-radius: 6px;">⚠️ Please enter valid weight (3-100 kg)</div>';
+                return;
+            }
+            
+            // Paracetamol: 10-15 mg/kg per dose, every 4-6 hours
+            const minDose = weight * 10;
+            const maxDose = weight * 15;
+            
+            // Biogesic 500mg tablets
+            const biogesicTablets = (minDose / 500).toFixed(1) + ' - ' + (maxDose / 500).toFixed(1);
+            
+            // Tempra Syrup 120mg/5ml
+            const tempraSyrup = (minDose / 120 * 5).toFixed(1) + ' - ' + (maxDose / 120 * 5).toFixed(1);
+            
+            // Tempra Drops 100mg/ml
+            const tempraDrops = (minDose / 100).toFixed(1) + ' - ' + (maxDose / 100).toFixed(1);
+            
+            let recommendation = '';
+            if (weight >= 20) {
+                recommendation = `
+                    <strong>For Biogesic 500mg tablets:</strong><br>
+                    ${biogesicTablets} tablets per dose<br>
+                    Every 4-6 hours as needed<br>
+                    Max 4 doses per day
+                `;
+            } else if (weight >= 10) {
+                recommendation = `
+                    <strong>For Tempra Syrup (120mg/5ml):</strong><br>
+                    ${tempraSyrup} ml per dose<br>
+                    Every 4-6 hours as needed<br>
+                    Max 5 doses per day
+                `;
+            } else {
+                recommendation = `
+                    <strong>For Tempra Drops (100mg/ml):</strong><br>
+                    ${tempraDrops} ml per dose<br>
+                    Every 4-6 hours as needed<br>
+                    Max 5 doses per day
+                `;
+            }
+            
+            result.innerHTML = `
+                <div style="background: white; padding: 10px; border-radius: 6px; border-left: 4px solid #27ae60;">
+                    <strong style="color: #27ae60;">Calculated Dose for ${weight}kg child:</strong><br>
+                    ${recommendation}<br>
+                    <div style="margin-top: 6px; padding: 6px; background: #fff3cd; border-radius: 4px; font-size: 10px;">
+                        ⚠️ This is a guide only. Consult doctor for children under 2 years or if unsure.
+                    </div>
+                </div>
+            `;
+        }
+        
+        function logMedicine() {
+            const medName = document.getElementById('medName').value.trim();
+            const medDose = document.getElementById('medDose').value.trim();
+            
+            if (!medName) {
+                alert('Please enter medicine name');
+                return;
+            }
+            
+            const entry = {
+                id: Date.now(),
+                medicine: medName,
+                dose: medDose,
+                time: new Date().toLocaleString('en-PH', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                })
+            };
+            
+            medicineLog.unshift(entry);
+            if (medicineLog.length > 20) medicineLog = medicineLog.slice(0, 20); // Keep last 20 entries
+            
+            localStorage.setItem('medLog', JSON.stringify(medicineLog));
+            
+            document.getElementById('medName').value = '';
+            document.getElementById('medDose').value = '';
+            
+            displayMedicineLog();
+        }
+        
+        function displayMedicineLog() {
+            const container = document.getElementById('medicine-log');
+            
+            if (medicineLog.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 10px; color: #95a5a6; font-size: 11px;">No entries yet</div>';
+                return;
+            }
+            
+            container.innerHTML = medicineLog.map(entry => `
+                <div style="background: white; padding: 8px; border-radius: 6px; margin-top: 6px; border-left: 3px solid #8ec5fc;">
+                    <div style="font-size: 11px; font-weight: 600;">${entry.medicine}</div>
+                    <div style="font-size: 10px; color: #666;">${entry.dose || 'No notes'}</div>
+                    <div style="font-size: 10px; color: #999; margin-top: 2px;">${entry.time}</div>
+                </div>
+            `).join('');
+        }
+        
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            localStorage.setItem('darkMode', darkMode);
+            
+            const body = document.body;
+            const container = document.querySelector('.container');
+            
+            if (darkMode) {
+                body.style.background = '#1a1a1a';
+                container.style.background = '#2d2d2d';
+                container.style.color = '#e0e0e0';
+            } else {
+                body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                container.style.background = 'white';
+                container.style.color = '#000';
+            }
+        }
+        
+        // Load favorites on page load
+        window.onload = function() {
+            favorites.forEach(fav => {
+                const allCards = document.querySelectorAll('.medicine-card');
+                allCards.forEach(card => {
+                    if (card.textContent.includes(fav.name)) {
+                        const btn = card.querySelector('.favorite-btn');
+                        if (btn) btn.textContent = '★';
+                    }
+                });
+            });
+        };
+    </script>
+</body>
+</html>
